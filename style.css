@@ -1,0 +1,322 @@
+/* ============================================================
+   VARIABLES & BASE
+   ============================================================ */
+:root {
+    --gold: #c5a059;
+    --gold-glow: rgba(197, 160, 89, 0.4);
+    --dark: #0a0a0a;
+    --card-bg: rgba(255, 255, 255, 0.03);
+    --gray-text: #e5e5e5;
+    --sub-text: #9ca3af; /* Légèrement éclairci pour la lisibilité */
+    --transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--dark);
+    color: var(--gray-text);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* ============================================================
+   NAVBAR & LOGO (Correction ONO Blanc)
+   ============================================================ */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #ffffff; /* ONO est blanc ici */
+}
+
+.logo-paris {
+    color: var(--gold);
+    margin-left: 0.3rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    text-transform: lowercase;
+    letter-spacing: 0.05em;
+}
+
+/* ============================================================
+   HERO SECTION
+   ============================================================ */
+.hero {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.4;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 0 1rem;
+    animation: fadeIn 1.2s ease-out forwards;
+}
+
+.hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    color: white;
+    margin-bottom: 1rem;
+}
+
+.gold-line {
+    height: 1px;
+    width: 100px;
+    background-color: var(--gold);
+    margin: 0 auto 2rem;
+}
+
+.hero-subtitle {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5em;
+    color: var(--sub-text);
+    font-weight: 300;
+}
+
+/* ============================================================
+   MENU & INTERACTIVITÉ
+   ============================================================ */
+.menu-section {
+    padding: 100px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.nav-categories {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 4rem;
+    flex-wrap: wrap;
+}
+
+.cat-link {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--sub-text);
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    transition: var(--transition);
+    padding-bottom: 5px;
+    border-bottom: 1px solid transparent;
+}
+
+.cat-link.active, .cat-link:hover {
+    color: var(--gold);
+    border-bottom: 1px solid var(--gold);
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+}
+
+/* CARTE STYLE ONOSUSHI */
+.card-dark {
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 25px; 
+    border: 1px solid rgba(197, 160, 89, 0.1);
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    transition: var(--transition);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.card-dark:hover {
+    transform: translateY(-10px);
+    border-color: var(--gold);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7), 0 0 25px rgba(197, 160, 89, 0.2);
+}
+
+.product-img-wrapper {
+    width: 90px;
+    height: 90px;
+    flex-shrink: 0;
+    border-radius: 18px;
+    overflow: hidden;
+    filter: grayscale(100%);
+    transition: var(--transition);
+}
+
+.card-dark:hover .product-img-wrapper {
+    filter: grayscale(0%);
+    transform: scale(1.1);
+}
+
+.product-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.product-info { flex-grow: 1; }
+
+.product-title {
+    color: white;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.product-desc {
+    color: var(--sub-text);
+    font-size: 12px;
+    margin: 5px 0;
+}
+
+.product-price {
+    color: var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.badge {
+    display: inline-block;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    background: rgba(197, 160, 89, 0.2);
+    color: var(--gold);
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-top: 5px;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer {
+    background-color: #050505;
+    padding: 80px 5% 40px;
+    border-top: 1px solid rgba(197, 160, 89, 0.1);
+}
+
+.footer-logo {
+    color: var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.footer-heading {
+    color: white;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.3em;
+    margin-bottom: 1.2rem;
+}
+
+.footer-subtext {
+    color: var(--sub-text);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.copyright {
+    text-align: center;
+    margin-top: 60px;
+    padding-top: 20px;
+    font-size: 10px;
+    color: #4b5563;
+    letter-spacing: 0.3em;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ============================================================
+   ANIMATIONS & BOUTONS
+   ============================================================ */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.btn-gold {
+    background: var(--gold);
+    color: black;
+    padding: 0.7rem 1.8rem;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    transition: var(--transition);
+}
+
+.btn-gold:hover {
+    background: white;
+    transform: translateY(-2px);
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--gold);
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {transform: translateY(0) translateX(-50%);}
+    40% {transform: translateY(-10px) translateX(-50%);}
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .menu-grid { grid-template-columns: 1fr; }
+    .card-dark { padding: 1rem; }
+    .hero-title { font-size: 2.5rem; }
+}

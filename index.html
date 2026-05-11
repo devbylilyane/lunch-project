@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ONO Sushi - Gastronomie Asiatique</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            ONO<span class="logo-paris">Sushi</span>
+        </div>
+        <a href="tel:0699775255" class="btn-gold">Réserver</a>
+    </nav>
+
+    <header class="hero">
+        <img src="https://images.unsplash.com/photo-1617196034183-421b4917c92d?q=80&w=2070&auto=format&fit=crop" class="hero-img" alt="Gastronomie ONO">
+        <div class="hero-content">
+            <h2 class="hero-title">L'art de la table <br>en plein cœur du 92</h2>
+            <div class="gold-line"></div>
+            <p class="hero-subtitle">150 créations</p>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fa-solid fa-chevron-down"></i>
+        </div>
+    </header>
+
+    <main class="menu-section">
+        <!-- FILTRES -->
+        <div class="nav-categories">
+            <button class="cat-link active" data-filter="all">Tous</button>
+            <button class="cat-link" data-filter="entrees">Entrées</button>
+            <button class="cat-link" data-filter="signature">Signatures</button>
+            <button class="cat-link" data-filter="plats">Plats d'Exception</button>
+            <button class="cat-link" data-filter="boissons">Vins & Sakés</button>
+        </div>
+
+        <!-- GRILLE DES PRODUITS -->
+        <div class="menu-grid" id="menu-grid">
+            
+            <!-- ENTRÉE 1 -->
+            <div class="card-dark" data-category="entrees">
+                <div class="product-info">
+                    <div class="flex justify-between items-baseline mb-2">
+                        <h3 class="product-title">Gyoza Maison (5pcs)</h3>
+                        <span class="product-price">12€</span>
+                    </div>
+                    <p class="product-desc">Raviolis japonais grillés au poulet et herbes fraîches.</p>
+                </div>
+                <div class="product-img-wrapper">
+                    <img src=".">
+                </div>
+            </div>
+
+            <!-- SIGNATURE 1 -->
+            <div class="card-dark" data-category="signature">
+                <div class="product-info">
+                    <div class="flex justify-between items-baseline mb-2">
+                        <h3 class="product-title">Tataki de Thon</h3>
+                        <span class="product-price">18€</span>
+                    </div>
+                    <p class="product-desc">Thon juste saisi, croûte de sésame et sauce soja-gingembre.</p>
+                    <span class="badge">Best-Seller</span>
+                </div>
+                <div class="product-img-wrapper">
+                    <img src=".">
+                </div>
+            </div>
+
+            <!-- PLAT EXCEPTION 1 -->
+            <div class="card-dark" data-category="plats">
+                <div class="product-info">
+                    <div class="flex justify-between items-baseline mb-2">
+                        <h3 class="product-title">Black Cod Miso</h3>
+                        <span class="product-price">32€</span>
+                    </div>
+                    <p class="product-desc">Cabillaud mariné 72h au miso blanc et rôti.</p>
+                    <span class="badge">Signature</span>
+                </div>
+                <div class="product-img-wrapper">
+                    <img src=".">
+                </div>
+            </div>
+
+            <!-- ENTRÉE 2 -->
+            <div class="card-dark" data-category="entrees">
+                <div class="product-info">
+                    <div class="flex justify-between items-baseline mb-2">
+                        <h3 class="product-title">Edamame Fleur de Sel</h3>
+                        <span class="product-price">7€</span>
+                    </div>
+                    <p class="product-desc">Fèves de soja fraîches cuites à la vapeur.</p>
+                </div>
+                <div class="product-img-wrapper">
+                    <img src=".">
+                </div>
+            </div>
+
+            <!-- PLAT EXCEPTION 2 -->
+            <div class="card-dark" data-category="plats">
+                <div class="product-info">
+                    <div class="flex justify-between items-baseline mb-2">
+                        <h3 class="product-title">Bœuf Wagyu A5</h3>
+                        <span class="product-price">65€</span>
+                    </div>
+                    <p class="product-desc">Entrecôte de Wagyu japonais, sel fumé et légumes croquants.</p>
+                </div>
+                <div class="product-img-wrapper">
+                    <img src=".">
+                </div>
+            </div>
+
+            <!-- BOISSON 1 -->
+            <div class="card-dark" data-category="boissons">
+                <div class="product-info">
+                    <div class="flex justify-between items-baseline mb-2">
+                        <h3 class="product-title">Saké Dassai 45</h3>
+                        <span class="product-price">14€</span>
+                    </div>
+                    <p class="product-desc">Junmai Daiginjo, notes de poire et pomme verte.</p>
+                </div>
+                <div class="product-img-wrapper">
+                    <img src=".">
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12">
+            <div>
+                <h4 class="footer-logo">ONO Sushi</h4>
+                <p class="footer-text">Nouvel établissement à Châtenay-Malabry. Venez découvrir notre passion pour la cuisine asiatique authentique.</p>
+            </div>
+            <div>
+                <h4 class="footer-heading">Horaires d'ouverture</h4>
+                <p class="footer-subtext">MARDI — DIMANCHE<br>12h00-15h00 / 19h00-23h30<br><span class="text-white">Fermé le Lundi</span></p>
+            </div>
+            <div>
+                <h4 class="footer-heading">Nous trouver</h4>
+                <p class="footer-subtext">29 Cours du Commerce<br>92290 Châtenay-Malabry<br>+33 6 99 77 52 55</p>
+            </div>
+        </div>
+        <div class="copyright">
+            Site vitrine réalisé par <span class="text-gold">Lilyane S.</span> — 2026
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
